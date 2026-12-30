@@ -1,0 +1,16 @@
+{
+    "id": "{1AC14264-FAB9-02DB-AA31-B8715C3673C0}",
+    "name": "MediaMTX IO",
+    "type": 1,
+    "vendor": "MediaMTX",
+    "aliases": [],
+    "parentRequirements": [],
+    "childRequirements": [
+        "{498BC5D2-485C-16F7-0E89-FB456864DA69}"
+    ],
+    "implemented": [
+        "{310C0C14-06E5-E76F-610C-C2ABE2D5C715}"
+    ],
+    "prefix": "MTX",
+    "url": "https://github.com/Nall-chan/MediaMTX"
+}

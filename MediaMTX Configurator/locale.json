@@ -1,0 +1,22 @@
+{
+    "translations": {
+        "de": {
+            "MediaMTX Configurator": "MediaMTX Konfigurator",
+            "Name": "Name",
+            "Camera": "Kamera",
+            "State": "Zustand",
+            "Video": "Video",
+            "Reachable": "Erreichbar",
+            "Not reachable": "Nicht erreichbar",
+            "Reachable, recording": "Erreichbar, Aufnahme läuft",
+            "Not found in MediaMTX": "In MediaMTX nicht gefunden",
+            "The configurator is not connected to a MediaMTX IO.": "Der Konfigurator ist mit keiner MediaMTX IO verbunden.",
+            "The MediaMTX IO is not active.\r\nPlease enter the address and credentials there and open the connection.": "Die MediaMTX IO ist nicht aktiv.\r\nBitte dort Adresse und Zugangsdaten eintragen und die Verbindung öffnen.",
+            "Open MediaMTX IO": "MediaMTX IO öffnen",
+            "Instance has no active parent.": "Instanz hat keine aktive übergeordnete Instanz.",
+            "Invalid answer from IO.": "Ungültige Antwort von der IO.",
+            "Donations in support of the author are accepted here:": "Schenkungen als Unterstützung für den Autor werden hier akzeptiert:",
+            "Invalid Ident": "Ungültiger Ident"
+        }
+    }
+}

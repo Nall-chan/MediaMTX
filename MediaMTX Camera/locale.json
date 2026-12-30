@@ -1,0 +1,22 @@
+{
+    "translations": {
+        "de": {
+            "MediaMTX Camera": "MediaMTX Kamera",
+            "Camera (path in MediaMTX)": "Kamera (Pfad in MediaMTX)",
+            "Active": "Aktiv",
+            "No connection to MediaMTX": "Keine Verbindung zu MediaMTX",
+            "Camera is missing": "Kamera fehlt",
+            "Reachable": "Erreichbar",
+            "Not reachable": "Nicht erreichbar",
+            "Recording": "Aufnahme",
+            "Data rate": "Datenrate",
+            "Last outage": "Letzter Ausfall",
+            "Live picture": "Livebild",
+            "Instance has no active parent.": "Instanz hat keine aktive übergeordnete Instanz.",
+            "Invalid answer from IO.": "Ungültige Antwort von der IO.",
+            "Donations in support of the author are accepted here:": "Schenkungen als Unterstützung für den Autor werden hier akzeptiert:",
+            "Invalid Ident": "Ungültiger Ident",
+            "The recording setting of this camera applies to several cameras in MediaMTX and cannot be switched here. Create a separate path for the camera.": "Die Aufnahmeeinstellung dieser Kamera gilt in MediaMTX für mehrere Kameras und ist hier nicht schaltbar. Bitte einen eigenen Pfad für die Kamera anlegen."
+        }
+    }
+}

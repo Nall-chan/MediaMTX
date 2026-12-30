@@ -1,0 +1,12 @@
+{
+    "id": "{8A9000EE-F679-62B6-A5EC-230D224E44AE}",
+    "name": "MediaMTX",
+    "author": "Michael Tröger",
+    "url": "https://github.com/Nall-chan/MediaMTX",
+    "compatibility": {
+        "version": "9.0"
+    },
+    "version": "0.10",
+    "build": 1,
+    "date": 1798585200
+}

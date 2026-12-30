@@ -1,0 +1,36 @@
+{
+    "translations": {
+        "de": {
+            "MediaMTX IO": "MediaMTX IO",
+            "Open": "Öffnen",
+            "Host name or IP address": "Hostname oder IP-Adresse",
+            "Use TLS (https)": "TLS verwenden (https)",
+            "Verify SSL certificate": "SSL-Zertifikat prüfen",
+            "User name": "Benutzername",
+            "Password": "Passwort",
+            "API port": "API-Port",
+            "Playback port": "Playback-Port",
+            "RTSP port": "RTSP-Port",
+            "Query interval": "Abfrageintervall",
+            "Connected": "Verbunden",
+            "Interface closed": "Schnittstelle geschlossen",
+            "MediaMTX not reachable": "MediaMTX nicht erreichbar",
+            "Access denied, check user name, password and permissions": "Zugriff verweigert, Benutzername, Passwort und Berechtigungen prüfen",
+            "Host is missing": "Host fehlt",
+            "MediaMTX version: %s, running since %s": "MediaMTX-Version: %s, läuft seit %s",
+            "Invalid request.": "Ungültige Anfrage.",
+            "Connection is not open.": "Verbindung ist nicht geöffnet.",
+            "MediaMTX not reachable.": "MediaMTX nicht erreichbar.",
+            "Access denied by MediaMTX.": "Zugriff von MediaMTX verweigert.",
+            "Not found in MediaMTX.": "In MediaMTX nicht gefunden.",
+            "Request rejected by MediaMTX.": "Anfrage von MediaMTX abgelehnt.",
+            "Invalid answer from MediaMTX.": "Ungültige Antwort von MediaMTX.",
+            "Playback server not reachable. Check that playback is enabled in MediaMTX.": "Playback-Server nicht erreichbar. Bitte prüfen, ob die Wiedergabe (playback) in MediaMTX eingeschaltet ist.",
+            "The clip is too large.": "Der Ausschnitt ist zu groß.",
+            "The clip is still being loaded.": "Der Ausschnitt wird noch geladen.",
+            "Temporary file cannot be written.": "Temporäre Datei kann nicht geschrieben werden.",
+            "Donations in support of the author are accepted here:": "Schenkungen als Unterstützung für den Autor werden hier akzeptiert:",
+            "Invalid Ident": "Ungültiger Ident"
+        }
+    }
+}

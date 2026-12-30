@@ -1,0 +1,75 @@
+/* Ereignisse – Zeitleiste, Player und Liste. Farben nur über die Variablen aus libs/tile/tile.css. */
+.bars { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: none; padding-right: var(--corner); }
+.bars .right { margin-left: auto; }
+.seg button { display: inline-flex; align-items: center; gap: 6px; }
+.days { display: inline-flex; align-items: center; gap: 2px; }
+.days input { height: 28px; }
+
+/* Zeitleiste: scrollt seitlich, sobald sie vergrößert ist. Immer "scroll", damit der Platz der Leiste auch bei 24 h
+   frei bleibt und der Inhalt darunter beim Vergrößern nicht springt. */
+.timeline { flex: none; overflow-x: scroll; overflow-y: hidden; border-radius: 8px; }
+.timeline .inner { position: relative; height: 58px; min-width: 100%; cursor: pointer; }
+.track { position: absolute; left: 0; right: 0; top: 4px; height: 32px; border-radius: 6px; background: var(--surface); overflow: hidden; }
+.track > i { position: absolute; top: 0; bottom: 0; min-width: 1px; }
+.track .rec { background: color-mix(in srgb, var(--chart) 45%, transparent); }
+/* Lücken gestreift, damit sie nicht nur an der Farbe zu erkennen sind */
+.track .gap { min-width: 2px; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--error) 45%, transparent) 0 4px, transparent 4px 8px); }
+.track .ev { min-width: 4px; background: var(--event); border-radius: 2px; }
+.track .ev.on { box-shadow: 0 0 0 2px var(--text); z-index: 1; }
+.track .play { width: 2px; background: var(--text); pointer-events: none; }
+.tick { position: absolute; top: 38px; font-size: 11px; color: var(--muted); transform: translateX(-50%); white-space: nowrap; pointer-events: none; }
+.tick.first { transform: none; }
+.tick.last { transform: translateX(-100%); }
+.legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); flex: none; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend .track { position: relative; width: 16px; height: 10px; border-radius: 3px; top: 0; display: inline-block; }
+.legend .track > i { left: 0; right: 0; }
+
+/* Player */
+.player { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.screen { flex: 1; min-height: 0; position: relative; border-radius: 10px; overflow: hidden; background: var(--surface); display: grid; place-items: center; }
+.screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.screen .empty { position: relative; }
+.pbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: none; }
+.pbar .what { flex: 1; min-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row { cursor: pointer; }
+.row.sel { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.row .time { font-variant-numeric: tabular-nums; }
+.row .l2 { white-space: normal; overflow-wrap: anywhere; }
+
+.ghead input[type=search] { flex: 1 1 90px; min-width: 0; max-width: 180px; height: 26px; font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: 0; }
+
+/* Das Kreuz des Browsers folgt nicht dem Design der Visu */
+.ghead input[type=search]::-webkit-search-cancel-button { appearance: none; width: 10px; height: 10px; cursor: pointer;
+  background: linear-gradient(45deg, transparent 45%, var(--muted) 45% 55%, transparent 55%), linear-gradient(-45deg, transparent 45%, var(--muted) 45% 55%, transparent 55%); }
+
+/* Kleine Kachel: Der Player liegt über Liste und Zeitleiste */
+.size-compact .player { position: absolute; inset: 0; z-index: 4; padding: 8px 12px 12px; background: var(--card); }
+.size-compact .player:not(.open) { display: none; }
+.size-compact .pbar { padding-right: var(--corner); }
+.size-wide .cols > .col.side { flex-basis: 38%; }
+
+/* Statuspunkt bleibt auch auf dem gewählten Chip erkennbar */
+.seg button.on .dot { box-shadow: 0 0 0 1.5px var(--on-accent); }
+/* Das ganze Datumsfeld öffnet den Kalender; das Symbol des Browsers folgt nicht dem Design der Visu */
+.days input { position: relative; width: 108px; text-align: center; }
+.days input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+
+/* Niedrige Kachel (3 × 2, rund 140 px Inhalt): nur Kameras und Liste, für Zeitleiste und Datum fehlt die Höhe */
+@media (max-height: 300px) {
+  .size-compact .timeline, .size-compact .days, .size-compact .bars .right, .size-compact .ghead { display: none; }
+  .size-compact .group { border: 0; background: none; padding: 0; }
+  .size-compact .row { min-height: 30px; padding: 3px 8px; }
+  .size-compact .player { padding: 4px 8px 6px; gap: 3px; }
+  .size-compact .pbar { gap: 2px; flex-wrap: nowrap; }
+  .size-compact .pbar .tool, .size-compact .pbar .badge, .size-compact .pbar [data-on="more"] { display: none; }
+}
+
+/* Hinweis über der Knopfleiste des Players, er darf sie nicht verdecken */
+.notice { bottom: 54px; pointer-events: none; }
+/* Schmale, hohe Kachel (Handy): Beschreibung über den Knöpfen */
+@media (min-height: 301px) {
+  .size-compact .pbar { padding-right: 0; }
+  .size-compact .pbar .what { flex-basis: 100%; }
+  .size-compact .pbar [data-on="close"] { margin-left: auto; }
+}

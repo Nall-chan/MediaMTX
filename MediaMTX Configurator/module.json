@@ -1,0 +1,16 @@
+{
+    "id": "{BD610D23-9673-3E28-939F-BB15490839DD}",
+    "name": "MediaMTX Configurator",
+    "type": 4,
+    "vendor": "MediaMTX",
+    "aliases": [],
+    "parentRequirements": [
+        "{310C0C14-06E5-E76F-610C-C2ABE2D5C715}"
+    ],
+    "childRequirements": [],
+    "implemented": [
+        "{498BC5D2-485C-16F7-0E89-FB456864DA69}"
+    ],
+    "prefix": "MTX",
+    "url": "https://github.com/Nall-chan/MediaMTX"
+}
