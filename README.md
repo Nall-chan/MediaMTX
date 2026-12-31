@@ -128,6 +128,10 @@ Speichert Ereignisse und zeigt sie mit den Aufnahmen aller Kameras in einer eige
 
 ### 2. Changelog
 
+Version 0.11:  
+
+- Auf dem Slave einer Replikation im StandBy sendet die IO nichts an MediaMTX (neuer Status 106), und es werden keine eigenen Ereignisse gespeichert  
+
 Version 0.10:  
 
 - Erste Version  

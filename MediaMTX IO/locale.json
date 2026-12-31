@@ -14,6 +14,8 @@
             "Query interval": "Abfrageintervall",
             "Connected": "Verbunden",
             "Interface closed": "Schnittstelle geschlossen",
+            "Standby (replication)": "StandBy (Replikation)",
+            "The instance is in standby of a replication.": "Die Instanz ist im StandBy einer Replikation.",
             "MediaMTX not reachable": "MediaMTX nicht erreichbar",
             "Access denied, check user name, password and permissions": "Zugriff verweigert, Benutzername, Passwort und Berechtigungen prüfen",
             "Host is missing": "Host fehlt",

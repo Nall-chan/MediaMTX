@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 eval('declare(strict_types=1);namespace MediaMTXIO {?>' . file_get_contents(dirname(__DIR__) . '/libs/helper/BufferHelper.php') . '}');
 eval('declare(strict_types=1);namespace MediaMTXIO {?>' . file_get_contents(dirname(__DIR__) . '/libs/helper/DebugHelper.php') . '}');
+eval('declare(strict_types=1);namespace MediaMTXIO {?>' . file_get_contents(dirname(__DIR__) . '/libs/helper/ReplicationHelper.php') . '}');
 
 require_once dirname(__DIR__) . '/libs/MediaMTXLib.php';
 require_once dirname(__DIR__) . '/libs/MediaMTXApi.php';
@@ -32,13 +33,16 @@ use MediaMTX\IO\Timer;
  * @copyright     2026 Michael Tröger
  * @license       Custom Non-Commercial Share-Alike License (see LICENSE)
  *
- * @version       0.10
+ * @version       0.11
  */
 class MediaMTXIO extends IPSModuleStrict
 {
     use \MediaMTXIO\BufferHelper;
     use \MediaMTXIO\DebugHelper;
+    use \MediaMTXIO\ReplicationStandby;
 
+    /** StandBy einer Replikation. */
+    public const IS_Standby = 106;
     public const IS_NotReachable = IS_EBASE + 1;
     public const IS_Unauthorized = IS_EBASE + 2;
     public const IS_HostMissing = IS_EBASE + 3;
@@ -108,6 +112,11 @@ class MediaMTXIO extends IPSModuleStrict
             $this->SetStatus(IS_INACTIVE);
             return;
         }
+        if ($this->IsReplicationStandby()) {
+            // Nichts senden. Beim Befördern zum Master ruft Symcon ApplyChanges für Instanzen im Status 106 auf.
+            $this->SetStatus(self::IS_Standby);
+            return;
+        }
         if ($Host === '') {
             $this->SetStatus(self::IS_HostMissing);
             return;
@@ -166,6 +175,10 @@ class MediaMTXIO extends IPSModuleStrict
     public function ForwardData(string $JSONString): string
     {
         $Data = json_decode($JSONString, true);
+        // Beim Zurückstufen ruft Symcon ApplyChanges nicht für Instanzen mit Fehlerstatus auf, daher hier nicht den Status prüfen.
+        if ($this->IsReplicationStandby()) {
+            return json_encode([Flow::Error => $this->Translate('The instance is in standby of a replication.')]);
+        }
         if ($this->Revision === '') {
             return json_encode([Flow::Error => $this->Translate('Connection is not open.')]);
         }

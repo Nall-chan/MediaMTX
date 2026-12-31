@@ -5,6 +5,7 @@ declare(strict_types=1);
 eval('declare(strict_types=1);namespace MediaMTXEvents {?>' . file_get_contents(dirname(__DIR__) . '/libs/helper/BufferHelper.php') . '}');
 eval('declare(strict_types=1);namespace MediaMTXEvents {?>' . file_get_contents(dirname(__DIR__) . '/libs/helper/DebugHelper.php') . '}');
 eval('declare(strict_types=1);namespace MediaMTXEvents {?>' . file_get_contents(dirname(__DIR__) . '/libs/helper/ParentIOHelper.php') . '}');
+eval('declare(strict_types=1);namespace MediaMTXEvents {?>' . file_get_contents(dirname(__DIR__) . '/libs/helper/ReplicationHelper.php') . '}');
 
 require_once dirname(__DIR__) . '/libs/MediaMTXLib.php';
 require_once dirname(__DIR__) . '/libs/MediaMTXTimeline.php';
@@ -39,12 +40,13 @@ use MediaMTX\Timeline;
  * @copyright     2026 Michael Tröger
  * @license       Custom Non-Commercial Share-Alike License (see LICENSE)
  *
- * @version       0.10
+ * @version       0.11
  */
 class MediaMTXEvents extends IPSModuleStrict
 {
     use \MediaMTXEvents\BufferHelper;
     use \MediaMTXEvents\DebugHelper;
+    use \MediaMTXEvents\ReplicationStandby;
     use \MediaMTXEvents\InstanceStatus {
         \MediaMTXEvents\InstanceStatus::MessageSink as IOMessageSink;
         \MediaMTXEvents\InstanceStatus::RegisterParent as IORegisterParent;
@@ -140,6 +142,10 @@ class MediaMTXEvents extends IPSModuleStrict
             return;
         }
         if ($Message === VM_UPDATE) {
+            if ($this->IsReplicationStandby()) {
+                // Die Ereignisse speichert der Master, die Replikation überträgt sie.
+                return;
+            }
             // $TimeStamp ist nur ein laufender Zähler, der Zeitpunkt der Aktualisierung steht in den Daten.
             $this->TriggerUpdated($SenderID, $Data[0], (bool) $Data[1], $Data[2], $Data[3]);
             $this->ValueUpdated($SenderID, $Data[0], $Data[3]);
@@ -378,6 +384,8 @@ class MediaMTXEvents extends IPSModuleStrict
      */
     protected function IOChangeState(int $State): void
     {
+        // Nach dem Befördern zum Master: Auslöser neu beobachten und Ereignisse abschließen, deren Ende nicht mehr übertragen wurde.
+        $this->ObserveTriggers();
         if ($State === IS_ACTIVE) {
             $this->SetStatus(IS_ACTIVE);
         } elseif (($State === IS_INACTIVE) || ($State >= IS_EBASE)) {
@@ -436,6 +444,9 @@ class MediaMTXEvents extends IPSModuleStrict
         }
         foreach ($References as $VariableID) {
             $this->RegisterReference($VariableID);
+        }
+        if ($this->IsReplicationStandby()) {
+            return;
         }
         $this->ChangeEvents(fn (array $Events): array => Store::FinishLost($Events, function (array $Event) use ($Triggers): ?int
         {

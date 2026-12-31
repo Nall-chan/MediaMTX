@@ -37,7 +37,7 @@ use MediaMTX\Timeline;
  * @copyright     2026 Michael Tröger
  * @license       Custom Non-Commercial Share-Alike License (see LICENSE)
  *
- * @version       0.10
+ * @version       0.11
  */
 class MediaMTXCamera extends IPSModuleStrict
 {

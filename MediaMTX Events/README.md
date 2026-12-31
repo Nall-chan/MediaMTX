@@ -110,6 +110,7 @@ Bei `Automatisch` gilt für Variablen mit einem umgekehrten Profil (z. B. `~Wind
 Der Ausschnitt beginnt um den Vorlauf vor dem Ereignis und endet um den Nachlauf nach dessen Ende. Er ist höchstens 300 Sekunden lang. Da eine Aufnahme nur an bestimmten Bildern beginnen kann, startet das Video je nach Kamera etwas früher.  
 
 Ereignisse werden auch gespeichert, während MediaMTX nicht erreichbar ist.  
+Auf dem Slave einer Replikation im StandBy speichert die Instanz keine eigenen Ereignisse, sie kommen vom Master.  
 
 ### Zusatzwerte
 
