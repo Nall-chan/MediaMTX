@@ -79,7 +79,6 @@ IPS_ApplyChanges(12345);
 | ------ | ---------------------------------------------------------------------------- |
 | 102    | Verbunden                                                                    |
 | 104    | Schnittstelle geschlossen                                                    |
-| 106    | StandBy: Dieses System ist Slave einer Replikation und sendet nichts         |
 | 201    | MediaMTX nicht erreichbar                                                    |
 | 202    | Zugriff verweigert, Benutzername, Passwort und Berechtigungen prüfen         |
 | 203    | Host fehlt                                                                   |
